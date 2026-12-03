@@ -1,0 +1,316 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f0f4f3;
+  color: #1f2937;
+}
+
+.auth-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 35px;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 10px 40px #00000015;
+}
+
+.auth-card h1 {
+  color: #155c49;
+  text-align: center;
+}
+
+.auth-card p {
+  text-align: center;
+}
+
+.auth-card label {
+  display: block;
+  margin-top: 16px;
+  margin-bottom: 6px;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.auth-card input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+.auth-card input:focus {
+  outline: 2px solid #155c49;
+}
+
+.auth-card button {
+  width: 100%;
+  padding: 13px;
+  margin-top: 20px;
+  border: none;
+  border-radius: 8px;
+  background: #155c49;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.auth-card button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.auth-card .google-btn {
+  background: white;
+  color: #333;
+  border: 1px solid #d1d5db;
+  margin-top: 10px;
+}
+
+.auth-card a {
+  color: #155c49;
+  font-weight: bold;
+}
+
+.error {
+  color: #dc2626;
+  font-size: 14px;
+}
+
+
+.navbar {
+  background: #155c49;
+  color: white;
+  padding: 15px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.nav-user {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.navbar button {
+  padding: 10px 16px;
+  border: 1px solid white;
+  border-radius: 8px;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+}
+
+.events-container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 25px;
+}
+
+.hero {
+  background: #155c49;
+  color: white;
+  border-radius: 16px;
+  padding: 35px;
+  margin-bottom: 30px;
+}
+
+.hero h1 {
+  font-size: clamp(25px, 4vw, 36px);
+  margin-top: 0;
+}
+
+.events-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit, minmax(min(100%, 300px), 1fr)
+  );
+  gap: 24px;
+}
+
+.event-card {
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px #00000010;
+}
+
+.event-image {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+}
+
+.event-placeholder {
+  height: 180px;
+  background: #dceee6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 65px;
+}
+
+.event-content {
+  padding: 24px;
+}
+
+.event-content h2 {
+  color: #155c49;
+}
+
+.vote-stats {
+  display: flex;
+  justify-content: space-between;
+  font-weight: bold;
+  margin-top: 20px;
+}
+
+.vote-progress {
+  height: 10px;
+  background: #fca5a5;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-top: 12px;
+}
+
+.vote-progress-yes {
+  height: 100%;
+  background: #16a34a;
+  transition: width 0.3s;
+}
+
+.vote-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.vote-buttons button {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.yes-btn {
+  background: #15803d;
+}
+
+.no-btn {
+  background: #dc2626;
+}
+
+.vote-buttons button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.voted-message {
+  color: #15803d;
+  font-weight: bold;
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    justify-content: center;
+  }
+
+  .nav-user {
+    justify-content: center;
+  }
+
+  .events-container {
+    padding: 15px;
+  }
+
+  .hero {
+    padding: 20px;
+  }
+}
+
+
+.event-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #e2e8e6;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.event-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px #0000000d;
+}
+
+.event-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.event-description {
+  color: #64748b;
+  line-height: 1.6;
+  flex: 1;
+}
+
+.event-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #475569;
+  font-size: 14px;
+}
+
+.event-info svg {
+  color: #155c49;
+}
+
+.vote-stats span,
+.vote-buttons button,
+.voted-message {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.vote-buttons button {
+  justify-content: center;
+  font-size: 14px;
+}
+
+.vote-progress.empty {
+  background: #e2e8f0;
+}
+
+.vote-total {
+  font-size: 13px;
+  color: #64748b;
+}
+
+.voted-message {
+  font-size: 13px;
+}
+
+.event-placeholder {
+  color: #155c49;
+}
